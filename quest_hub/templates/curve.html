@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Learning Curve{% endblock %}
+{% block content %}
+<h1>📈 Learning curve (browser → terminal)</h1>
+
+<figure>
+  <table>
+    <thead>
+      <tr><th>Phase</th><th>Where you work</th><th>What you learn</th><th>Terminal?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>0 World Builder</td><td>Browser form</td><td>Design your game story</td><td>No</td></tr>
+      <tr><td>Playground</td><td>Browser clicks</td><td>Feel hunger/energy/xp rules</td><td>No</td></tr>
+      <tr><td>Code Lab</td><td>Browser editor</td><td>Functions + dictionaries</td><td>No (hub runs checks)</td></tr>
+      <tr><td>Terminal Dojo 1–5</td><td>Browser guide + real terminal</td><td><code>python</code>, <code>pip</code>, <code>pytest</code></td><td>Guided yes</td></tr>
+      <tr><td>Stages 2–3</td><td>Files + terminal</td><td>Classes, Flask web app</td><td>You start commands</td></tr>
+      <tr><td>Stages 4–6</td><td>Files + terminal (+ optional cloud)</td><td>DB, APIs, deploy, AI chat</td><td>Full independence</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+<p>Design goal: <strong>never dump a blank terminal on day one</strong>. Earn it.</p>
+<p><a href="{{ url_for('home') }}" role="button">Back to Hub</a></p>
+{% endblock %}

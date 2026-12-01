@@ -22,6 +22,18 @@ Read **[NO_GITHUB.md](NO_GITHUB.md)** for USB / Drive / LMS setup.
 Read **[CREATIVE_PATH.md](CREATIVE_PATH.md)** for Core Path vs Creative Path.  
 Inspiration packs: `demo_world/`.
 
+### Quick Start — Browser Hub (best learning curve)
+
+```bash
+python -m pip install -r requirements.txt
+python start_quest.py
+```
+
+Windows: double-click `start_quest.bat`.  
+Your browser opens the **Quest Hub**: World Builder → Playground → Code Lab → Terminal Dojo.
+
+Details: [LEARNING_CURVE.md](LEARNING_CURVE.md) · offline/USB: [NO_GITHUB.md](NO_GITHUB.md)
+
 ### Quick Start — No GitHub (recommended for schools)
 
 1. Get the classroom zip from your teacher **or** build it:

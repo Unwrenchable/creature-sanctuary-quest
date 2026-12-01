@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<header>
+  <h1>🧭 Browser Quest Hub</h1>
+  <p>Learn in the browser first. Unlock the terminal as you level up — then you'll run real Python yourself.</p>
+  <p><em>Current world:</em> <strong>{{ world.theme }}</strong> — {{ world.tagline }}</p>
+</header>
+
+<article>
+  <h2>Your learning ramp</h2>
+  <ol>
+    <li><a href="{{ url_for('world_builder') }}"><strong>Invent your world</strong></a> — no coding yet, just ideas.</li>
+    <li><a href="{{ url_for('playground') }}"><strong>Mechanics playground</strong></a> — feel hunger/energy/xp by clicking.</li>
+    <li><a href="{{ url_for('code_lab') }}"><strong>Stage 1 Code Lab</strong></a> — write functions in the browser; hub checks them.</li>
+    <li><a href="{{ url_for('terminal_dojo') }}"><strong>Terminal Dojo</strong></a> — earn belts until you can run <code>python</code> + <code>pytest</code>.</li>
+    <li>Stages 2–6 — files + terminal (hub stays your map).</li>
+  </ol>
+</article>
+
+<section class="grid">
+  <article>
+    <h3>1. World Builder</h3>
+    <p>Pick pizza, space, skate, sanctuary — or invent new.</p>
+    <a href="{{ url_for('world_builder') }}" role="button">Open World Builder</a>
+  </article>
+  <article>
+    <h3>2. Playground</h3>
+    <p>Click Care / Rest / Train before you write a single line.</p>
+    <a href="{{ url_for('playground') }}" role="button" class="secondary">Open Playground</a>
+  </article>
+  <article>
+    <h3>3. Code Lab</h3>
+    <p>Browser coding with instant RPG-style checks.</p>
+    <a href="{{ url_for('code_lab') }}" role="button" class="contrast">Open Code Lab</a>
+  </article>
+</section>
+
+<p><a href="{{ url_for('curve') }}">See the full learning curve →</a></p>
+{% endblock %}

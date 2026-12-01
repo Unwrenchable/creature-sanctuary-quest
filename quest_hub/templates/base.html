@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Quest Hub{% endblock %} · Creature Sanctuary Quest</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  <style>
+    .belt { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 4px; background: #1f6feb33; }
+    .done { color: #3fb950; }
+    .todo { color: #8b949e; }
+    pre.lab { max-height: 420px; overflow: auto; font-size: 0.85rem; }
+    .flash-ok { border-left: 4px solid #3fb950; padding-left: 0.75rem; }
+    .flash-err { border-left: 4px solid #f85149; padding-left: 0.75rem; }
+    textarea.code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; min-height: 320px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav>
+      <ul>
+        <li><strong>🧭 Quest Hub</strong></li>
+      </ul>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('world_builder') }}">World</a></li>
+        <li><a href="{{ url_for('playground') }}">Playground</a></li>
+        <li><a href="{{ url_for('code_lab') }}">Code Lab</a></li>
+        <li><a href="{{ url_for('terminal_dojo') }}">Terminal</a></li>
+        <li><a href="{{ url_for('curve') }}">Curve</a></li>
+      </ul>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="{{ 'flash-ok' if category == 'success' else 'flash-err' }}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    <p>
+      <span class="belt">World: <span class="{{ 'done' if progress.world_saved else 'todo' }}">{{ '✓' if progress.world_saved else '…' }}</span></span>
+      <span class="belt">Playground: <span class="{{ 'done' if progress.playground_done else 'todo' }}">{{ '✓' if progress.playground_done else '…' }}</span></span>
+      <span class="belt">Code Lab: <span class="{{ 'done' if progress.code_lab_passed else 'todo' }}">{{ '✓' if progress.code_lab_passed else '…' }}</span></span>
+      <span class="belt">Terminal belts: {{ terminal_level }}/5</span>
+    </p>
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

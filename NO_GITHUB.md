@@ -2,6 +2,17 @@
 
 GitHub and Codespaces are **optional**. The whole quest runs from a folder on disk.
 
+## Best first step (still no GitHub)
+
+```bash
+python -m pip install -r requirements.txt
+python start_quest.py
+```
+
+Browser opens → invent world → playground → code lab → **then** Terminal Dojo teaches real commands.
+
+See [LEARNING_CURVE.md](LEARNING_CURVE.md).
+
 ## Student paths (pick one)
 
 ### A) Classroom zip (best for schools)
