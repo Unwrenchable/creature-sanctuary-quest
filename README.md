@@ -1,44 +1,49 @@
-# 🏰 Creature Sanctuary Quest: Zero to Full-Stack Python
+# Creature Sanctuary Quest: Zero to Full-Stack Python
 
-Build your own multiplayer creature-raising web app from scratch — starting with a terminal game and finishing with a live website on the internet!
+Build a full-stack Python game from scratch — **your theme, shared skills**.
 
-Every stage upgrades the **same game**. When you finish Stage 5, you own a real full-stack Python project.
+Start by inventing a world (pizza empire, space crew, skate park, creature sanctuary, or something brand new). Every later stage upgrades the **same engine** so you finish with a real deployed project that still feels like *yours*.
 
-### 🗺️ Quest Map
+### Quest Map
 
-| Stage | Folder | You unlock… |
-| ----- | ------ | ----------- |
-| 🥚 1 | `stage_1_terminal_pet` | Variables, loops, dictionaries, functions |
-| 🧬 2 | `stage_2_creature_oop` | Classes, JSON save files, try/except |
-| 🌐 3 | `stage_3_web_portal` | Flask, Jinja2 templates, Pico.css |
-| 🗄️ 4 | `stage_4_multiplayer_db` | SQLite, accounts, leaderboard |
-| 🚀 5 | `stage_5_live_fullstack` | JSON APIs, live JS, free cloud deploy |
-| 🗣️ 6 | `stage_6_ai_creature_chat` | Bonus: creature chat (offline + free Groq LLM) |
+| Stage | Folder | You unlock |
+| ----- | ------ | ---------- |
+| 0 | `stage_0_invent_your_world` | Invent / remix `my_world.json` (Creative Path starts here) |
+| 1 | `stage_1_terminal_pet` | Variables, loops, dictionaries, functions |
+| 2 | `stage_2_creature_oop` | Classes, JSON save files, try/except |
+| 3 | `stage_3_web_portal` | Flask, Jinja2 templates, Pico.css |
+| 4 | `stage_4_multiplayer_db` | SQLite, accounts, leaderboard |
+| 5 | `stage_5_live_fullstack` | JSON APIs, live JS, free cloud deploy |
+| 6 | `stage_6_ai_creature_chat` | Bonus: chat (offline + free Groq LLM) |
 
-### ⚡ Quick Start (Chromebooks, Windows, Mac & Linux)
+Read **[CREATIVE_PATH.md](CREATIVE_PATH.md)** for Core Path vs Creative Path. Inspiration packs live in `demo_world/`.
 
-1. **On a Chromebook or Browser:** Click the green **`<> Code`** button → **`Codespaces`** → **`Create codespace on main`**. Everything installs automatically!
-2. **On a Local Dev Machine:**
+### Quick Start (Chromebooks, Windows, Mac & Linux)
+
+1. **Codespaces:** green **Code** → **Codespaces** → create.
+2. **Local:**
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. **Begin Stage 1:** Open `stage_1_terminal_pet/MISSION.md` and run:
+3. **Invent your world (Stage 0):** edit root `my_world.json` (or copy a file from `demo_world/`).
+
+```bash
+pytest stage_0_invent_your_world/test_stage_0.py -s
+```
+
+4. **Stage 1:**
 
 ```bash
 python stage_1_terminal_pet/starter.py
-```
-
-4. **Check your quest rank:**
-
-```bash
 pytest stage_1_terminal_pet/test_stage_1.py -s
 ```
 
-### 🧪 Run Any Stage Check
+### Run Stage Checks
 
 ```bash
+pytest stage_0_invent_your_world/test_stage_0.py -s
 pytest stage_1_terminal_pet/test_stage_1.py -s
 pytest stage_2_creature_oop/test_stage_2.py -s
 pytest stage_3_web_portal/test_stage_3.py -s
@@ -47,33 +52,27 @@ pytest stage_5_live_fullstack/test_stage_5.py -s
 pytest stage_6_ai_creature_chat/test_stage_6.py -s
 ```
 
-### 🛠️ One-Command Bootstrap (teachers / fresh machines)
+### Bootstrap
 
 ```bash
 python bootstrap.py
-# or recreate the whole tree somewhere else:
 python bootstrap.py --out ../creature-sanctuary-quest-copy
 ```
 
-### 🌐 Web Stages (3–6)
+### Web Stages
 
 ```bash
 python stage_3_web_portal/starter.py
-# then open http://localhost:5000  (Codespaces opens a preview automatically)
 ```
 
-Stage 5 deploy guide: [`stage_5_live_fullstack/DEPLOY.md`](stage_5_live_fullstack/DEPLOY.md)
+Deploy guide: [`stage_5_live_fullstack/DEPLOY.md`](stage_5_live_fullstack/DEPLOY.md)
 
-### 🧑‍🏫 Using an AI Tutor
+### AI Tutor
 
-This repo includes `TUTOR_RULES.md` and `.github/copilot-instructions.md`. Any AI helper should act like a coach — hints and tiny examples only, **never** full `# TODO:` solutions.
+`TUTOR_RULES.md` + `.github/copilot-instructions.md` tell helpers to coach in **your** world's words and never dump full `# TODO:` solutions.
 
-### 📦 Stuck? Peek at `solution/` (last resort!)
+### Tips
 
-Each stage has a `solution/` folder with working reference code. Try the mission yourself first — the "Aha!" moment is the treasure.
-
-### 🎮 Tips for Keepers
-
-- Finish Stage N before opening Stage N+1 — each stage reuses the same creature rules.
-- Customize names, species, and emoji after you pass the tests.
-- Celebrate every pytest rank-up message. You earned it!
+- Core Path keeps the engine upgradeable across stages.
+- Creative Path is where your personality lives — pytest will not punish weird ideas.
+- Peek at `solution/` only as a last resort.

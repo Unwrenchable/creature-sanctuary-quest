@@ -1,36 +1,30 @@
-# 🥚 Stage 1: Hatch Your First Digital Creature!
+# Stage 1: Bring Your World to Life (Terminal)
 
-Welcome, Sanctuary Keeper! Before we build websites and multiplayer leaderboards, every great game starts with pure logic inside the terminal.
+Your Stage 0 world is the **skin**. This stage builds the **engine**: dictionaries, a `while` loop, `if/elif/else`, and functions.
 
-In this stage you will teach Python how to remember a creature, feed it, rest it, and train it — using **variables**, **dictionaries**, **functions**, **if/elif/else**, and a **while** game loop.
+Under the hood the engine still uses `hunger` / `energy` / `xp` so later stages can upgrade the same game. On screen, players see *your* labels from `my_world.json`.
 
-### 🎯 Your Quest Objectives
+### Core Path (must pass pytest)
 
 Open `starter.py` and complete the 4 `# TODO:` missions:
 
-1. **Create Your Creature (`create_creature`):** Return a dictionary holding your pet's `"name"`, `"species"`, `"hunger"` (`50`), `"energy"` (`50`), and `"xp"` (`0`).
-2. **Feed Your Creature (`feed_creature`):** Decrease `"hunger"` by `20` (don't let it drop below `0`!) and increase `"xp"` by `10`.
-3. **Rest Your Creature (`rest_creature`):** Increase `"energy"` by `25` (cap it at `100`!) and increase `"hunger"` by `10`.
-4. **Train Your Creature (`train_creature`):** If `"energy"` is at least `20`, reduce `"energy"` by `20`, increase `"hunger"` by `15`, and reward `+30` `"xp"`. Otherwise, print that your creature is too tired!
-
-### 🧠 Why This Matters
-
-These same stats (`hunger`, `energy`, `xp`) follow you through **every later stage**. Stage 2 wraps them in a class. Stage 3 shows them on a website. Stage 4 stores them in a database. Stage 5 updates them live with JavaScript. Nail Stage 1 and the whole quest gets easier!
-
-### ▶️ How to Play & Test
-
-Run your game in the terminal:
+1. **`create_creature`:** Return a dict with `"name"`, `"species"`, `"hunger"` (`50`), `"energy"` (`50`), `"xp"` (`0`).
+2. **`feed_creature`:** Hunger -20 (min 0), XP +10.
+3. **`rest_creature`:** Energy +25 (max 100), hunger +10.
+4. **`train_creature`:** If energy >= 20 -> energy -20, hunger +15, XP +30; else print a tired message (use your world voice!).
 
 ```bash
 python stage_1_terminal_pet/starter.py
-```
-
-Check if you unlocked Stage 2:
-
-```bash
 pytest stage_1_terminal_pet/test_stage_1.py -s
 ```
 
-### 🏆 Rank Reward
+### Creative Path (pick at least one — not graded by pytest)
 
-Pass the tests to unlock: **Apprentice Creature Keeper** → Stage 2!
+- Play the game and confirm the menu uses **your** action labels from `my_world.json`
+- Invent a funny too-tired message that fits your theme
+- Add a fifth menu idea in comments (code extras in later stages)
+- Swap `my_world.json` for a `demo_world/` pack, then rename it so it is obviously yours
+
+### Why the engine keys stay fixed
+
+Think of `hunger` as need, `energy` as go-power, `xp` as progress. You rename the feel; the code highway stays open for Stages 2-5.

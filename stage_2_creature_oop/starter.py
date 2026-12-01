@@ -1,12 +1,18 @@
-"""Stage 2: Multi-Creature Sanctuary with OOP & JSON Persistence."""
+"""Stage 2: Multi-entity OOP + JSON — themed by my_world.json."""
 import json
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from shared.world_loader import action_label, load_world, stat_label, types_prompt  # noqa: E402
 
 SAVE_FILE = Path(__file__).parent / "save_data.json"
 
 
 class Creature:
-    """Represents a single creature in the sanctuary."""
+    """One teammate in your world (engine stats stay hunger/energy/xp)."""
 
     def __init__(self, name: str, species: str, hunger: int = 50, energy: int = 50, xp: int = 0):
         # TODO 1: Store name, species, hunger, energy, and xp as self attributes.
@@ -55,10 +61,12 @@ class Creature:
         # TODO 3b: Return cls(...) using the values inside `data`.
         pass
 
-    def status_line(self) -> str:
+    def status_line(self, world: dict | None = None) -> str:
+        world = world or load_world()
         return (
-            f"🐾 {self.name} the {self.species} | "
-            f"Lvl {self.level} | 🍖 {self.hunger} | ⚡ {self.energy} | ⭐ {self.xp}"
+            f"🎮 {self.name} the {self.species} | "
+            f"Lvl {self.level} | {stat_label(world, 'hunger')}: {self.hunger} | "
+            f"{stat_label(world, 'energy')}: {self.energy} | {stat_label(world, 'xp')}: {self.xp}"
         )
 
 
@@ -95,11 +103,20 @@ def _pick_creature(team: list[Creature], prompt: str) -> Creature | None:
 
 
 def game_loop() -> None:
-    """Interactive multi-creature sanctuary (uses your TODOs once they work)."""
+    """Interactive multi-entity loop — story from my_world.json."""
+    world = load_world()
+    entity = world.get("entity_word", "hero")
+    plural = world.get("entity_word_plural", "heroes")
+    feed_l = action_label(world, "feed")
+    rest_l = action_label(world, "rest")
+    train_l = action_label(world, "train")
+    battle_l = action_label(world, "battle")
+
     print("=" * 52)
-    print("🧬 Virtual Creature Sanctuary — Stage 2")
+    print(f"🧬 {world.get('theme', 'Your World')} — Stage 2")
     print("   Classes + JSON Save File")
     print("=" * 52)
+    print(world.get("flavor", {}).get("welcome", "Let's play!"))
 
     try:
         team = load_sanctuary()
@@ -107,75 +124,82 @@ def game_loop() -> None:
         team = []
         print("⚠️ load_sanctuary isn't ready yet — starting with an empty team.")
 
-    print(f"📂 Loaded {len(team)} creature(s) from save file.")
+    print(f"📂 Loaded {len(team)} {plural} from save file.")
 
     while True:
-        print("\nMenu: [1] Hatch  [2] List  [3] Feed  [4] Rest  [5] Train  [6] Battle  [7] Save  [8] Quit")
+        print(
+            f"\nMenu: [1] Hatch  [2] List  [3] {feed_l}  [4] {rest_l}  "
+            f"[5] {train_l}  [6] {battle_l}  [7] Save  [8] Quit"
+        )
         choice = input("> ").strip()
 
         if choice == "1":
-            name = input("Creature name: ").strip() or "Blaze"
-            species = input("Species (Dragon/Fox/Slime/Phoenix/Turtle): ").strip() or "Dragon"
+            name = input(f"{entity.title()} name: ").strip() or world.get("default_name", "Rookie")
+            species = (
+                input(f"Type ({types_prompt(world)}): ").strip()
+                or world.get("default_type", "Spark")
+            )
             try:
                 team.append(Creature(name, species))
-                print(f"🥚 Hatched {name} the {species}!")
+                hatch = world.get("flavor", {}).get("hatch", "joined!")
+                print(f"✨ {name} the {species} {hatch}")
             except Exception as exc:
                 print(f"⚠️ Finish TODO 1 first! ({exc})")
 
         elif choice == "2":
             if not team:
-                print("🥚 Your sanctuary is empty. Hatch a creature!")
+                print(f"🥚 No {plural} yet — hatch one!")
             else:
                 for pet in team:
-                    print(pet.status_line())
+                    print(pet.status_line(world))
 
         elif choice == "3":
-            pet = _pick_creature(team, "Feed which #? ")
+            pet = _pick_creature(team, f"{feed_l} which #? ")
             if pet:
                 pet.feed()
-                print(f"🍎 {pet.name} enjoyed a snack!")
+                print(f"{feed_l}: {pet.name} feels better!")
 
         elif choice == "4":
-            pet = _pick_creature(team, "Rest which #? ")
+            pet = _pick_creature(team, f"{rest_l} which #? ")
             if pet:
                 pet.rest()
-                print(f"💤 {pet.name} took a nap.")
+                print(f"{rest_l}: {pet.name} recovered.")
 
         elif choice == "5":
-            pet = _pick_creature(team, "Train which #? ")
+            pet = _pick_creature(team, f"{train_l} which #? ")
             if pet:
                 if pet.train():
-                    print(f"💪 {pet.name} trained hard! Now Level {pet.level}.")
+                    print(f"{train_l}: {pet.name} reached Level {pet.level}!")
                 else:
-                    print(f"💤 {pet.name} is too tired to train!")
+                    print(f"😴 {pet.name} is too tired for {train_l}.")
 
         elif choice == "6":
             if len(team) < 2:
-                print("⚔️ Need at least 2 creatures to battle!")
+                print(f"⚔️ Need at least 2 {plural} for {battle_l}!")
                 continue
-            print("Choose fighter A:")
-            a = _pick_creature(team, "Fighter A #? ")
-            print("Choose fighter B:")
-            b = _pick_creature(team, "Fighter B #? ")
+            print("Choose A:")
+            a = _pick_creature(team, "A #? ")
+            print("Choose B:")
+            b = _pick_creature(team, "B #? ")
             if a and b and a is not b:
                 if a.battle(b):
-                    print(f"⚔️ {a.name} vs {b.name} — both gained XP!")
+                    print(f"{battle_l}: {a.name} vs {b.name} — both gained XP!")
                 else:
-                    print("😴 One (or both) creatures are too tired to battle.")
+                    print("😴 Too tired for a challenge right now.")
             elif a is b:
-                print("❓ A creature can't battle itself!")
+                print("❓ They can't challenge themselves!")
 
         elif choice == "7":
             try:
                 save_sanctuary(team)
-                print(f"💾 Saved {len(team)} creature(s) to {SAVE_FILE.name}!")
+                print(f"💾 Saved {len(team)} {plural} to {SAVE_FILE.name}!")
             except Exception as exc:
                 print(f"⚠️ Finish TODOs 3–4 before saving! ({exc})")
 
         elif choice == "8":
             try:
                 save_sanctuary(team)
-                print("💾 Progress auto-saved. See you next time, Keeper!")
+                print(world.get("flavor", {}).get("quit", "Saved. See you!"))
             except Exception:
                 print("👋 Bye! (Save skipped — finish TODOs 3–4 to keep progress.)")
             break

@@ -1,0 +1,26 @@
+{
+  "theme": "Pixel Quest",
+  "tagline": "Replace this world with YOUR idea — pizza, space, skate, music, anything!",
+  "entity_word": "hero",
+  "entity_word_plural": "heroes",
+  "types": ["Spark", "Echo", "Pixel"],
+  "default_name": "Rookie",
+  "default_type": "Spark",
+  "stats": {
+    "hunger": { "label": "Need", "emoji": "✨" },
+    "energy": { "label": "Energy", "emoji": "⚡" },
+    "xp": { "label": "XP", "emoji": "⭐" }
+  },
+  "actions": {
+    "feed": { "label": "Care", "emoji": "🍎", "menu": "1" },
+    "rest": { "label": "Rest", "emoji": "💤", "menu": "2" },
+    "train": { "label": "Train", "emoji": "💪", "menu": "3" },
+    "battle": { "label": "Challenge", "emoji": "⚔️", "menu": "6" }
+  },
+  "flavor": {
+    "welcome": "Welcome to Pixel Quest — now remix my_world.json so this greeting is yours!",
+    "hatch": "joined your roster!",
+    "quit": "Pause complete — see you soon!"
+  },
+  "creative_notes": "Secret feature I want later: "
+}
