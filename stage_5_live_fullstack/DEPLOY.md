@@ -1,68 +1,63 @@
-# 🚀 Deploy Your Sanctuary to the Live Web (Free)
+# Deploy Your Game (GitHub Optional)
 
-You built it. Now the whole internet can play it.
+You built it. Now show someone — in class, at home, or on the public web.
 
-## What You Need
+## Path 1 — No accounts (classroom / home demo) ✅ recommended first
 
-- A free [GitHub](https://github.com) account
-- A free [Render.com](https://render.com) account (sign up with GitHub)
-
-## Step 1 — Push Your Code to GitHub
-
-1. Create a new GitHub repository named `creature-sanctuary-quest` (public is fine for this quest).
-2. From your project folder, run:
+Run your finished Stage 5 app and share the screen or the LAN URL:
 
 ```bash
-git init
-git add .
-git commit -m "Complete Creature Sanctuary Quest"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/creature-sanctuary-quest.git
-git push -u origin main
+python stage_5_live_fullstack/starter.py
+# or the reference build:
+python stage_5_live_fullstack/solution/app.py
 ```
 
-(Replace `YOUR_USERNAME` with your real GitHub username.)
+- On the same computer: open `http://127.0.0.1:5000`
+- On classroom Wi‑Fi: open `http://TEACHER_IP:5000` on student Chromebooks  
+  (teacher finds IP with `ipconfig` on Windows or `ip addr` on Linux)
 
-## Step 2 — Connect Render
+**Trophy moment:** friends play your world live. No GitHub. No cloud signup.
 
-1. Go to [https://render.com](https://render.com) and sign in with GitHub.
-2. Click **New +** → **Blueprint**.
-3. Pick your `creature-sanctuary-quest` repository.
-4. Render reads the root `render.yaml` blueprint and sets up the web service for you.
-5. Click **Apply**.
+## Path 2 — PythonAnywhere free (browser upload, no GitHub)
 
-## Step 3 — Wait for the Green Light
+1. Create a free account at [https://www.pythonanywhere.com](https://www.pythonanywhere.com)
+2. **Files** → upload your project zip (from `pack_for_classroom.py`) and unpack it
+3. **Web** → Add a new web app → Manual config → Flask
+4. Point the WSGI file / working directory at `stage_5_live_fullstack/starter.py` (after TODOs) or `solution/app.py`
+5. Set a `SECRET_KEY` in the web-app environment variables
+6. Reload — share your `https://YOURNAME.pythonanywhere.com` link
 
-- Build logs will show `pip install` and then your Flask app starting.
-- When status is **Live**, click the `.onrender.com` URL.
-- You should see **⚡ Live Creature Sanctuary** with Nova the Phoenix!
+Exact WSGI click-paths change over time; PythonAnywhere’s Flask help page matches their current UI. The key idea: **upload files in the browser**, no git required.
 
-## Step 4 — Share Your Trophy Link
+## Path 3 — Optional GitHub + Render
 
-Send your live URL to a friend or family member:
+Only if students are allowed GitHub accounts:
 
-> "I built this full-stack Python game from scratch — hatch a creature!"
+1. Push the project to a GitHub repo
+2. Sign into [Render.com](https://render.com) (often via GitHub)
+3. **New** → **Blueprint** and use the root `render.yaml`
+4. Wait for **Live**, share the `.onrender.com` URL
 
-## 🛠️ Deploy *Your* Code (Not Just the Solution)
+Free-tier apps may sleep when idle; the first visit can take ~30 seconds.
 
-After you finish the Stage 5 TODOs, edit `render.yaml`:
+### Deploy *your* code on Render
+
+After Stage 5 TODOs, set:
 
 ```yaml
 startCommand: python stage_5_live_fullstack/starter.py
 ```
 
-Commit, push, and Render will redeploy automatically.
-
-## 🐛 Common Fix-Ups
+## Common fix-ups
 
 | Problem | Fix |
 | ------- | --- |
-| Site sleeps after idle (free tier) | First visit can take ~30 seconds to wake up — that's normal |
-| App crashes on boot | Check Render logs; confirm `requirements.txt` is at the repo root |
-| Want a custom secret | In Render → Environment → set `SECRET_KEY` yourself |
+| Classmates can't open teacher IP | Same Wi‑Fi; allow port 5000 through OS firewall; use `0.0.0.0` bind (already in starters) |
+| PythonAnywhere can't find templates | Working directory must be the stage folder that contains `templates/` |
+| Want zero cloud forever | Path 1 is a complete win for the curriculum |
 
-## 🏆 You Did It
+## You did it
 
-Terminal pet → classes → website → database → live API → **internet**.
+Terminal → classes → website → database → live API → **shown to humans**.
 
-Welcome to the rank of **Full-Stack Python Developer**.
+GitHub was never the boss of this quest.

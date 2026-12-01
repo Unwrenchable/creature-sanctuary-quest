@@ -2,7 +2,9 @@
 
 Build a full-stack Python game from scratch — **your theme, shared skills**.
 
-Start by inventing a world (pizza empire, space crew, skate park, creature sanctuary, or something brand new). Every later stage upgrades the **same engine** so you finish with a real deployed project that still feels like *yours*.
+**GitHub is optional.** Most classrooms should start from a zip / USB / Drive folder.
+
+Start by inventing a world (pizza empire, space crew, skate park, creature sanctuary, or something brand new). Every later stage upgrades the **same engine** so you finish with a real project that still feels like *yours*.
 
 ### Quest Map
 
@@ -16,29 +18,38 @@ Start by inventing a world (pizza empire, space crew, skate park, creature sanct
 | 5 | `stage_5_live_fullstack` | JSON APIs, live JS, free cloud deploy |
 | 6 | `stage_6_ai_creature_chat` | Bonus: chat (offline + free Groq LLM) |
 
-Read **[CREATIVE_PATH.md](CREATIVE_PATH.md)** for Core Path vs Creative Path. Inspiration packs live in `demo_world/`.
+Read **[NO_GITHUB.md](NO_GITHUB.md)** for USB / Drive / LMS setup.  
+Read **[CREATIVE_PATH.md](CREATIVE_PATH.md)** for Core Path vs Creative Path.  
+Inspiration packs: `demo_world/`.
 
-### Quick Start (Chromebooks, Windows, Mac & Linux)
+### Quick Start — No GitHub (recommended for schools)
 
-1. **Codespaces:** green **Code** → **Codespaces** → create.
-2. **Local:**
+1. Get the classroom zip from your teacher **or** build it:
 
 ```bash
-pip install -r requirements.txt
+python pack_for_classroom.py
+# creates dist/creature-sanctuary-quest-classroom.zip
 ```
 
-3. **Invent your world (Stage 0):** edit root `my_world.json` (or copy a file from `demo_world/`).
+2. Unzip the folder. In a terminal inside it:
 
 ```bash
+python -m pip install -r requirements.txt
 pytest stage_0_invent_your_world/test_stage_0.py -s
+python stage_1_terminal_pet/starter.py
 ```
 
-4. **Stage 1:**
+3. Edit `my_world.json` so the game is *yours* (or copy a pack from `demo_world/`).
+
+One-file recreate (also no git):
 
 ```bash
-python stage_1_terminal_pet/starter.py
-pytest stage_1_terminal_pet/test_stage_1.py -s
+python bootstrap.py --out creature-sanctuary-quest
 ```
+
+### Optional — GitHub / Codespaces
+
+Only if accounts are allowed: clone or open Codespaces from the repo mirror. Same files either way.
 
 ### Run Stage Checks
 
@@ -52,27 +63,21 @@ pytest stage_5_live_fullstack/test_stage_5.py -s
 pytest stage_6_ai_creature_chat/test_stage_6.py -s
 ```
 
-### Bootstrap
-
-```bash
-python bootstrap.py
-python bootstrap.py --out ../creature-sanctuary-quest-copy
-```
-
 ### Web Stages
 
 ```bash
 python stage_3_web_portal/starter.py
+# http://localhost:5000  (or your machine's LAN IP for classmates)
 ```
 
-Deploy guide: [`stage_5_live_fullstack/DEPLOY.md`](stage_5_live_fullstack/DEPLOY.md)
+Deploy options (including **no GitHub**): [`stage_5_live_fullstack/DEPLOY.md`](stage_5_live_fullstack/DEPLOY.md)
 
 ### AI Tutor
 
-`TUTOR_RULES.md` + `.github/copilot-instructions.md` tell helpers to coach in **your** world's words and never dump full `# TODO:` solutions.
+`TUTOR_RULES.md` + `.github/copilot-instructions.md` — coach in the student's world words; never dump full `# TODO:` solutions.
 
 ### Tips
 
 - Core Path keeps the engine upgradeable across stages.
-- Creative Path is where your personality lives — pytest will not punish weird ideas.
+- Creative Path is where personality lives — pytest will not punish weird ideas.
 - Peek at `solution/` only as a last resort.
