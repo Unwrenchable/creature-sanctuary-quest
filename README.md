@@ -26,7 +26,8 @@ python start_quest.py
 ```
 
 Windows: double-click `start_quest.bat`.  
-Your browser opens the **Quest Hub**: World Builder → Playground → Code Lab → Terminal Dojo.
+Your browser opens a **single-page Scratch-style adventure** (progress dots, no tab juggling):
+welcome → world → click-play → visual blocks → tiny code → terminal belts.
 
 Details: [LEARNING_CURVE.md](LEARNING_CURVE.md) · offline/USB: [NO_GITHUB.md](NO_GITHUB.md)
 

@@ -1,37 +1,27 @@
-# Browser → Terminal Learning Curve
+# Learning curve (Scratch-style → terminal)
 
-## Goal
-
-Don’t throw beginners into a blank terminal on day one.  
-Start in the **browser Quest Hub**, then **earn** terminal skills in the Terminal Dojo.
-
-## How to start (one step)
+## Start
 
 ```bash
 python start_quest.py
 ```
 
-Windows: double-click `start_quest.bat`.
+One browser page. **No tabs to juggle.** Progress dots = your only map.
 
-Install deps once if needed: `python -m pip install -r requirements.txt`
+## Steps on that page
 
-## Ramp
+1. Welcome — what the game meters mean  
+2. Name your world — story only  
+3. Click playground — feel Care / Rest / Train  
+4–7. **Building blocks** (variables, backpack/dict, if, stack Feed)  
+8. See the Python spelling of your stack  
+9. Type a little code + Check button  
+10. Terminal belts — one command each  
+11. Graduate → Stages 2–6 folders  
 
-| Phase | Surface | Terminal? |
-| ----- | ------- | --------- |
-| World Builder | Browser form → `my_world.json` | No |
-| Mechanics Playground | Click Care/Rest/Train | No |
-| Stage 1 Code Lab | Browser editor + auto-checks | No |
-| Terminal Dojo belts 1–5 | Guided real commands | Yes, gradually |
-| Stages 2–6 | Folders + your own commands | Yes |
+## Design rules
 
-## Why this works
-
-1. **Motivation first** — invent a world and play the rules.
-2. **Code second** — write functions where Run Checks is one button.
-3. **Terminal third** — same checks, but *they* type `python` and `pytest`.
-4. **Independence** — later stages assume Dojo belts are done.
-
-## Teacher tip
-
-On Chromebooks without local Python, run `start_quest.py` on a teacher machine / lab PC and share `http://TEACHER_IP:5000` so the class stays browser-based until Terminal Dojo day.
+- Explain for **zero** prior knowledge  
+- Visual blocks **before** typing  
+- One screen at a time  
+- Terminal is earned, not day-one  

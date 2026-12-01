@@ -1,56 +1,55 @@
 {
-  "theme": "Midnight Skate Park",
-  "tagline": "Snack, rest, land tricks \u2014 climb the style ranks!",
-  "entity_word": "skater",
-  "entity_word_plural": "skaters",
+  "theme": "Testopia",
+  "tagline": "A game about slimes that I invented!",
+  "entity_word": "slime",
+  "entity_word_plural": "slimes",
   "types": [
-    "Vert Fox",
-    "Street Owl",
-    "Park Gecko",
-    "Rail Raven"
+    "Spark",
+    "Echo",
+    "Pixel"
   ],
-  "default_name": "Kickflip",
-  "default_type": "Vert Fox",
+  "default_name": "Rookie",
+  "default_type": "Spark",
   "stats": {
     "hunger": {
-      "label": "Snack Meter",
-      "emoji": "\ud83c\udf69"
+      "label": "Need",
+      "emoji": "\ud83c\udf56"
     },
     "energy": {
-      "label": "Stamina",
-      "emoji": "\ud83d\udef9"
+      "label": "Energy",
+      "emoji": "\u26a1"
     },
     "xp": {
-      "label": "Style",
-      "emoji": "\u2728"
+      "label": "XP",
+      "emoji": "\u2b50"
     }
   },
   "actions": {
     "feed": {
-      "label": "Grab Snack",
+      "label": "Care",
       "emoji": "\ud83c\udf4e",
       "menu": "1"
     },
     "rest": {
-      "label": "Bench Break",
+      "label": "Rest",
       "emoji": "\ud83d\udca4",
       "menu": "2"
     },
     "train": {
-      "label": "Practice Trick",
+      "label": "Train",
       "emoji": "\ud83d\udcaa",
       "menu": "3"
     },
     "battle": {
-      "label": "Versus Run",
+      "label": "Challenge",
       "emoji": "\u2694\ufe0f",
       "menu": "6"
     }
   },
   "flavor": {
-    "welcome": "Lights on at Midnight Skate Park!",
-    "hatch": "dropped into the bowl!",
-    "quit": "Park's closing \u2014 sick session!"
+    "welcome": "Welcome to Testopia!",
+    "hatch": "joined your team!",
+    "quit": "See you next time!"
   },
-  "creative_notes": "Secret idea: film a trick clip artifact in Stage 5."
+  "creative_notes": ""
 }
