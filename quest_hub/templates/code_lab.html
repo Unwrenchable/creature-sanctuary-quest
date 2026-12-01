@@ -1,9 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Code Lab{% endblock %}
 {% block content %}
-<h1>🧪 Stage 1 Code Lab (still in the browser)</h1>
-<p>Fill the TODOs below. The hub runs the Core Path checks for you — <strong>no terminal yet</strong>.</p>
-<p>Tip: keep engine keys <code>hunger</code>, <code>energy</code>, <code>xp</code>. Your world file only changes what players <em>call</em> them.</p>
+{% include "partials/explain.html" %}
+<p>Tip: keep engine keys <code>hunger</code>, <code>energy</code>, <code>xp</code>. Labels live in your world file.</p>
 
 <form method="POST">
   <textarea class="code" name="code" spellcheck="false">{{ default_code }}</textarea>

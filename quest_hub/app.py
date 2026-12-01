@@ -12,6 +12,7 @@ from flask import Flask, flash, redirect, render_template, request, url_for
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from quest_hub.journey import annotate_journey, current_step, next_after, step_by_id  # noqa: E402
 from quest_hub.progress import load_progress, mark, terminal_level  # noqa: E402
 from shared.world_loader import DEFAULT_WORLD, load_world  # noqa: E402
 
@@ -33,21 +34,31 @@ def _deep_update(base: dict, overlay: dict) -> None:
 @app.context_processor
 def inject_globals():
     progress = load_progress()
+    journey = annotate_journey(progress)
     return {
         "progress": progress,
         "terminal_level": terminal_level(progress),
         "world": load_world(),
+        "journey": journey,
+        "focus": current_step(progress),
     }
 
 
 @app.route("/")
 def home():
-    return render_template("home.html")
+    progress = load_progress()
+    return render_template(
+        "home.html",
+        focus=current_step(progress),
+        upcoming=next_after(current_step(progress)["id"], progress),
+    )
 
 
+@app.route("/map")
 @app.route("/curve")
 def curve():
-    return render_template("curve.html")
+    """Visual full map ( /curve kept as alias )."""
+    return render_template("map.html")
 
 
 @app.route("/world", methods=["GET", "POST"])
@@ -114,7 +125,12 @@ def world_builder():
         return redirect(url_for("world_builder"))
 
     demos = sorted(p.stem for p in DEMO_DIR.glob("*.json")) if DEMO_DIR.exists() else []
-    return render_template("world.html", demos=demos, current=load_world())
+    return render_template(
+        "world.html",
+        demos=demos,
+        current=load_world(),
+        step=step_by_id("world"),
+    )
 
 
 @app.route("/world/demo/<name>", methods=["POST"])
@@ -132,7 +148,7 @@ def load_demo(name: str):
 
 @app.route("/playground")
 def playground():
-    return render_template("playground.html")
+    return render_template("playground.html", step=step_by_id("playground"))
 
 
 @app.route("/playground/done", methods=["POST"])
@@ -168,6 +184,7 @@ def code_lab():
         "code_lab.html",
         default_code=request.form.get("code", default_code),
         result=result,
+        step=step_by_id("code_lab"),
     )
 
 
@@ -274,7 +291,11 @@ def terminal_dojo():
                 flash(f"Belt earned: {step.replace('_', ' ')}!", "success")
         return redirect(url_for("terminal_dojo"))
 
-    return render_template("terminal_dojo.html", level=terminal_level(progress))
+    return render_template(
+        "terminal_dojo.html",
+        level=terminal_level(progress),
+        step=step_by_id("terminal"),
+    )
 
 
 @app.route("/terminal/check-python", methods=["POST"])

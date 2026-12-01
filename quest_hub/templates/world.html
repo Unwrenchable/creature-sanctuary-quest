@@ -1,8 +1,7 @@
 {% extends "base.html" %}
 {% block title %}World Builder{% endblock %}
 {% block content %}
-<h1>🎨 World Builder (Stage 0)</h1>
-<p>No terminal. No Python yet. Save your story — later stages reuse these labels.</p>
+{% include "partials/explain.html" %}
 
 {% if demos %}
 <article>

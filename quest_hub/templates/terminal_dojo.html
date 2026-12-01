@@ -1,9 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Terminal Dojo{% endblock %}
 {% block content %}
-<h1>⌨️ Terminal Dojo</h1>
-<p>Five belts. Each one teaches a real command. By belt 5 you can run the quest without the hub holding your hand.</p>
-<p>Current belt progress: <strong>{{ level }}/5</strong></p>
+{% include "partials/explain.html" %}
+<p>Belt progress: <strong>{{ level }}/5</strong> — finish them in order.</p>
 
 <article>
   <header><h2>Belt 1 — Meet the terminal {% if progress.terminal.meet_terminal %}<span class="done">✓</span>{% endif %}</h2></header>

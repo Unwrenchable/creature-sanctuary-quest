@@ -1,40 +1,47 @@
 {% extends "base.html" %}
-{% block title %}Home{% endblock %}
+{% block title %}Map{% endblock %}
 {% block content %}
-<header>
-  <h1>🧭 Browser Quest Hub</h1>
-  <p>Learn in the browser first. Unlock the terminal as you level up — then you'll run real Python yourself.</p>
-  <p><em>Current world:</em> <strong>{{ world.theme }}</strong> — {{ world.tagline }}</p>
+<header class="focus-hero">
+  <p class="eyebrow">One path · your story · browser first</p>
+  <h1>Your Quest Map</h1>
+  <p>Same skill highway for everyone. Your world theme rides on top. Follow the glowing step — that’s where you are.</p>
 </header>
 
-<article>
-  <h2>Your learning ramp</h2>
-  <ol>
-    <li><a href="{{ url_for('world_builder') }}"><strong>Invent your world</strong></a> — no coding yet, just ideas.</li>
-    <li><a href="{{ url_for('playground') }}"><strong>Mechanics playground</strong></a> — feel hunger/energy/xp by clicking.</li>
-    <li><a href="{{ url_for('code_lab') }}"><strong>Stage 1 Code Lab</strong></a> — write functions in the browser; hub checks them.</li>
-    <li><a href="{{ url_for('terminal_dojo') }}"><strong>Terminal Dojo</strong></a> — earn belts until you can run <code>python</code> + <code>pytest</code>.</li>
-    <li>Stages 2–6 — files + terminal (hub stays your map).</li>
-  </ol>
+<article class="explain focus-hero">
+  <header>
+    <p class="eyebrow">Suggested next</p>
+    <h2>{{ focus.num }}. {{ focus.title }}</h2>
+  </header>
+  <p><strong>Why:</strong> {{ focus.why }}</p>
+  <p><strong>Do:</strong> {{ focus.do }}</p>
+  {% if focus.endpoint %}
+    <p><a href="{{ url_for(focus.endpoint) }}" role="button">Continue here →</a></p>
+  {% else %}
+    <p class="cmd">{{ focus.do }}</p>
+    <p><small>Open that stage’s <code>MISSION.md</code> for Core Path + Creative Path.</small></p>
+  {% endif %}
 </article>
 
-<section class="grid">
-  <article>
-    <h3>1. World Builder</h3>
-    <p>Pick pizza, space, skate, sanctuary — or invent new.</p>
-    <a href="{{ url_for('world_builder') }}" role="button">Open World Builder</a>
+<h2>Full path</h2>
+<div class="map-grid">
+  {% for step in journey %}
+  <article class="map-card {{ step.status }}">
+    <header>
+      <strong>{{ step.num }} · {{ step.title }}</strong>
+      <span class="status-pill">{{ step.status }}</span>
+    </header>
+    <p>{{ step.why }}</p>
+    <p><small>{{ step.where }}</small></p>
+    {% if step.endpoint and step.status != 'locked' %}
+      <a href="{{ url_for(step.endpoint) }}">Open →</a>
+    {% elif step.folder and step.status != 'locked' %}
+      <code class="cmd">{{ step.do }}</code>
+    {% else %}
+      <p class="muted">Locked until earlier steps are done.</p>
+    {% endif %}
   </article>
-  <article>
-    <h3>2. Playground</h3>
-    <p>Click Care / Rest / Train before you write a single line.</p>
-    <a href="{{ url_for('playground') }}" role="button" class="secondary">Open Playground</a>
-  </article>
-  <article>
-    <h3>3. Code Lab</h3>
-    <p>Browser coding with instant RPG-style checks.</p>
-    <a href="{{ url_for('code_lab') }}" role="button" class="contrast">Open Code Lab</a>
-  </article>
-</section>
+  {% endfor %}
+</div>
 
-<p><a href="{{ url_for('curve') }}">See the full learning curve →</a></p>
+<p><a href="{{ url_for('curve') }}">Printer-friendly map view</a></p>
 {% endblock %}

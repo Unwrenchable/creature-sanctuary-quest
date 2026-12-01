@@ -6,21 +6,17 @@ Build a full-stack Python game from scratch — **your theme, shared skills**.
 
 Start by inventing a world (pizza empire, space crew, skate park, creature sanctuary, or something brand new). Every later stage upgrades the **same engine** so you finish with a real project that still feels like *yours*.
 
-### Quest Map
+### One path (visual)
 
-| Stage | Folder | You unlock |
-| ----- | ------ | ---------- |
-| 0 | `stage_0_invent_your_world` | Invent / remix `my_world.json` (Creative Path starts here) |
-| 1 | `stage_1_terminal_pet` | Variables, loops, dictionaries, functions |
-| 2 | `stage_2_creature_oop` | Classes, JSON save files, try/except |
-| 3 | `stage_3_web_portal` | Flask, Jinja2 templates, Pico.css |
-| 4 | `stage_4_multiplayer_db` | SQLite, accounts, leaderboard |
-| 5 | `stage_5_live_fullstack` | JSON APIs, live JS, free cloud deploy |
-| 6 | `stage_6_ai_creature_chat` | Bonus: chat (offline + free Groq LLM) |
+```text
+World → Play → Code → Terminal → 2 OOP → 3 Web → 4 DB → 5 API → 6 AI
+ \________ browser Quest Hub ________/   \___ you run folders ___/
+```
 
-Read **[NO_GITHUB.md](NO_GITHUB.md)** for USB / Drive / LMS setup.  
-Read **[CREATIVE_PATH.md](CREATIVE_PATH.md)** for Core Path vs Creative Path.  
-Inspiration packs: `demo_world/`.
+Full table + why-each-step: **[MAP.md](MAP.md)**  
+Hub UI draws the same path live: `python start_quest.py`
+
+Also: [NO_GITHUB.md](NO_GITHUB.md) · [CREATIVE_PATH.md](CREATIVE_PATH.md) · [LEARNING_CURVE.md](LEARNING_CURVE.md) · `demo_world/`
 
 ### Quick Start — Browser Hub (best learning curve)
 

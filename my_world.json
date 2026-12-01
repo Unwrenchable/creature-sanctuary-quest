@@ -1,26 +1,56 @@
 {
-  "theme": "Pixel Quest",
-  "tagline": "Replace this world with YOUR idea — pizza, space, skate, music, anything!",
-  "entity_word": "hero",
-  "entity_word_plural": "heroes",
-  "types": ["Spark", "Echo", "Pixel"],
-  "default_name": "Rookie",
-  "default_type": "Spark",
+  "theme": "Midnight Skate Park",
+  "tagline": "Snack, rest, land tricks \u2014 climb the style ranks!",
+  "entity_word": "skater",
+  "entity_word_plural": "skaters",
+  "types": [
+    "Vert Fox",
+    "Street Owl",
+    "Park Gecko",
+    "Rail Raven"
+  ],
+  "default_name": "Kickflip",
+  "default_type": "Vert Fox",
   "stats": {
-    "hunger": { "label": "Need", "emoji": "✨" },
-    "energy": { "label": "Energy", "emoji": "⚡" },
-    "xp": { "label": "XP", "emoji": "⭐" }
+    "hunger": {
+      "label": "Snack Meter",
+      "emoji": "\ud83c\udf69"
+    },
+    "energy": {
+      "label": "Stamina",
+      "emoji": "\ud83d\udef9"
+    },
+    "xp": {
+      "label": "Style",
+      "emoji": "\u2728"
+    }
   },
   "actions": {
-    "feed": { "label": "Care", "emoji": "🍎", "menu": "1" },
-    "rest": { "label": "Rest", "emoji": "💤", "menu": "2" },
-    "train": { "label": "Train", "emoji": "💪", "menu": "3" },
-    "battle": { "label": "Challenge", "emoji": "⚔️", "menu": "6" }
+    "feed": {
+      "label": "Grab Snack",
+      "emoji": "\ud83c\udf4e",
+      "menu": "1"
+    },
+    "rest": {
+      "label": "Bench Break",
+      "emoji": "\ud83d\udca4",
+      "menu": "2"
+    },
+    "train": {
+      "label": "Practice Trick",
+      "emoji": "\ud83d\udcaa",
+      "menu": "3"
+    },
+    "battle": {
+      "label": "Versus Run",
+      "emoji": "\u2694\ufe0f",
+      "menu": "6"
+    }
   },
   "flavor": {
-    "welcome": "Welcome to Pixel Quest — now remix my_world.json so this greeting is yours!",
-    "hatch": "joined your roster!",
-    "quit": "Pause complete — see you soon!"
+    "welcome": "Lights on at Midnight Skate Park!",
+    "hatch": "dropped into the bowl!",
+    "quit": "Park's closing \u2014 sick session!"
   },
-  "creative_notes": "Secret feature I want later: "
+  "creative_notes": "Secret idea: film a trick clip artifact in Stage 5."
 }
