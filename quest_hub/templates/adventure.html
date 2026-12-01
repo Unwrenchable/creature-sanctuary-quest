@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quest Adventure — blocks first, then Python</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='adventure.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='adventure.css', v='2') }}" />
 </head>
 <body>
   <div class="shell">
@@ -250,6 +250,6 @@ pet["xp"] = pet["xp"] + 10</div>
       codeTemplate: {{ code_template|tojson }}
     };
   </script>
-  <script src="{{ url_for('static', filename='adventure.js') }}"></script>
+  <script src="{{ url_for('static', filename='adventure.js', v='2') }}"></script>
 </body>
 </html>

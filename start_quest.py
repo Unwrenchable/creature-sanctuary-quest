@@ -30,9 +30,9 @@ def _open_browser() -> None:
 
 def main() -> None:
     print("=" * 56)
-    print("  Creature Sanctuary Quest — Browser Hub")
+    print("  Creature Sanctuary Quest — Scratch-style Adventure")
     print("  Opened at http://127.0.0.1:5000")
-    print("  Learn in the browser → earn the terminal.")
+    print("  One page · blocks first · then terminal.")
     print("  Press Ctrl+C to stop.")
     print("=" * 56)
     threading.Thread(target=_open_browser, daemon=True).start()
