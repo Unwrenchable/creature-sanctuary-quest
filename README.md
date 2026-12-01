@@ -29,7 +29,7 @@ Windows: double-click `start_quest.bat`.
 Your browser opens a **single-page Scratch-style adventure** (progress dots, no tab juggling):
 welcome → world → click-play → visual blocks → tiny code → terminal belts.
 
-Details: [LEARNING_CURVE.md](LEARNING_CURVE.md) · offline/USB: [NO_GITHUB.md](NO_GITHUB.md)
+Details: [LEARNING_CURVE.md](LEARNING_CURVE.md) · hints/recipes: [HELPER.md](HELPER.md) · offline/USB: [NO_GITHUB.md](NO_GITHUB.md)
 
 ### Quick Start — No GitHub (recommended for schools)
 

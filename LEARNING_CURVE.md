@@ -19,9 +19,19 @@ One browser page. **No tabs to juggle.** Progress dots = your only map.
 10. Terminal belts — one command each  
 11. Graduate → Stages 2–6 folders  
 
+## Stuck?
+
+1. Read the yellow **Goal** on the step  
+2. Press **💡 Need a hint?** (one clue at a time)  
+3. Open **🛟 Helper** for cheat sheets  
+4. Read [HELPER.md](HELPER.md) offline  
+5. AI coach must follow [TUTOR_RULES.md](TUTOR_RULES.md)  
+
 ## Design rules
 
 - Explain for **zero** prior knowledge  
 - Visual blocks **before** typing  
 - One screen at a time  
 - Terminal is earned, not day-one  
+- Hints first; full recipes only in Helper / HELPER.md  
+

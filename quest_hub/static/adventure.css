@@ -37,6 +37,71 @@ body {
   margin-bottom: 1rem;
 }
 .top h1 { font-size: 1.25rem; margin: 0; }
+.top-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+.goal {
+  background: #1a2740;
+  border: 1px solid #35507a;
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  margin: 0.5rem 0 0.75rem;
+  font-weight: 650;
+}
+.hint-box { margin: 0.4rem 0 0.9rem; }
+.hint-list {
+  margin: 0.55rem 0 0;
+  padding-left: 1.2rem;
+  color: #d7e3ff;
+}
+.hint-list li { margin: 0.35rem 0; }
+
+.helper-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 40;
+}
+.helper-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(420px, 100%);
+  height: 100%;
+  background: #101827;
+  border-left: 1px solid #2a3550;
+  z-index: 50;
+  padding: 1rem 1rem 2rem;
+  overflow-y: auto;
+  box-shadow: -8px 0 30px rgba(0,0,0,0.35);
+}
+.helper-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.ref-card {
+  background: #141c2b;
+  border: 1px solid #2a3550;
+  border-radius: 12px;
+  padding: 0.55rem 0.75rem;
+  margin: 0.55rem 0;
+}
+.ref-card summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.ref-body {
+  white-space: pre-wrap;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.82rem;
+  background: #0a0f18;
+  border-radius: 8px;
+  padding: 0.65rem 0.75rem;
+  margin: 0.55rem 0 0.2rem;
+  overflow-x: auto;
+}
 .world-chip {
   background: #243352;
   border-radius: 999px;

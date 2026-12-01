@@ -17,5 +17,5 @@ World → Play → Code Lab → Terminal Dojo → Stage2 → Stage3 → Stage4 �
 | 5 | Live API | fetch + deploy | `stage_5_live_fullstack/` |
 | 6 | Bonus chat | Personalities / LLM | `stage_6_ai_creature_chat/` |
 
-**Unified experience:** open the Hub (`python start_quest.py`) and follow the glowing path node.  
-Every Hub page shows **Why / Do this / Next** from the same journey list.
+**Unified experience:** open the Hub (`python start_quest.py`) and follow the glowing path.  
+Each step shows a **Goal** + **Need a hint?**; **Helper** (top right) has recipes and terminal cheats. Offline twin: [HELPER.md](HELPER.md).

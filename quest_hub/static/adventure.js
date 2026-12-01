@@ -191,7 +191,75 @@
       });
   }
 
+  var hintIndex = {};
+
+  function wireHints() {
+    $all(".hint-box").forEach(function (box) {
+      var stepId = box.dataset.hintStep;
+      hintIndex[stepId] = 0;
+      var btn = box.querySelector(".hint-btn");
+      var list = box.querySelector(".hint-list");
+      if (!btn || !list) return;
+      btn.addEventListener("click", function () {
+        var hints = (window.QUEST.hints && window.QUEST.hints[stepId]) || [];
+        if (!hints.length) {
+          list.hidden = false;
+          list.innerHTML = "<li>Open Helper (top right) for cheat sheets.</li>";
+          return;
+        }
+        if (hintIndex[stepId] < hints.length) {
+          list.hidden = false;
+          var li = document.createElement("li");
+          li.textContent = hints[hintIndex[stepId]];
+          list.appendChild(li);
+          hintIndex[stepId] += 1;
+          btn.textContent =
+            hintIndex[stepId] < hints.length
+              ? "💡 Another hint (" + (hints.length - hintIndex[stepId]) + " left)"
+              : "💡 All hints shown — try Helper";
+        } else {
+          openHelper(stepId === "code_lab" ? "recipes" : null);
+        }
+      });
+    });
+  }
+
+  function openHelper(focusId) {
+    var drawer = $("#helperDrawer");
+    var scrim = $("#helperScrim");
+    if (drawer) drawer.hidden = false;
+    if (scrim) scrim.hidden = false;
+    if (focusId) {
+      var el = document.getElementById("ref-" + focusId);
+      if (el) {
+        el.open = true;
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  }
+
+  function closeHelper() {
+    var drawer = $("#helperDrawer");
+    var scrim = $("#helperScrim");
+    if (drawer) drawer.hidden = true;
+    if (scrim) scrim.hidden = true;
+  }
+
   function wire() {
+    wireHints();
+
+    ["helperOpen", "helperOpen2", "helperOpen3"].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      b.addEventListener("click", function () {
+        openHelper(id === "helperOpen2" ? "recipes" : null);
+      });
+    });
+    var hc = $("#helperClose");
+    if (hc) hc.addEventListener("click", closeHelper);
+    var scrim = $("#helperScrim");
+    if (scrim) scrim.addEventListener("click", closeHelper);
+
     $all("[data-complete]").forEach(function (btn) {
       btn.addEventListener("click", function () { completeStep(btn.dataset.complete); });
     });

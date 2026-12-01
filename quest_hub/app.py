@@ -12,6 +12,7 @@ from flask import Flask, jsonify, redirect, render_template, request, url_for
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from quest_hub.hints_data import REFERENCE_CARDS, STEP_GOALS, STEP_HINTS  # noqa: E402
 from quest_hub.progress import (  # noqa: E402
     STEP_ORDER,
     complete_step,
@@ -48,6 +49,9 @@ def inject_globals():
         "step_i": STEP_ORDER.index(progress.get("step", "welcome"))
         if progress.get("step", "welcome") in STEP_ORDER
         else 0,
+        "step_hints": STEP_HINTS,
+        "step_goals": STEP_GOALS,
+        "reference_cards": REFERENCE_CARDS,
     }
 
 
