@@ -9,11 +9,18 @@ Students learn in the browser first; the Terminal Dojo teaches real commands lat
 """
 from __future__ import annotations
 
+import sys
 import threading
 import time
 import webbrowser
+from pathlib import Path
 
-from quest_hub.app import app
+# Ensure repo root is importable when double-clicked / launched oddly
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from quest_hub.app import app  # noqa: E402
 
 
 def _open_browser() -> None:
